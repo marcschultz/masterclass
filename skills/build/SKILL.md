@@ -70,6 +70,8 @@ Topics are added as entries come in (see "Notes" in behavior.md).
 
 Suggest adding `.masterclass/` to `.gitignore`, but do not change it without asking.
 
+Then continue with step 3.
+
 ## 2b. Returning: resume
 
 Read `.masterclass/profile.md` and `.masterclass/notes.md`.
@@ -86,10 +88,37 @@ Options: Continue – "Pick up where we left off" /
 Something new – "I have a new idea for this sketch" /
 Review – "Quiz me on what I learned so far"
 
+On **Something new**: continue with step 3.
+
 If `notes.md` still has entries without topics, sort them into topics first
 (see "Notes" in behavior.md).
 
 On **Review**: if the notes have more than one topic, ask as a button question
 which topic to review (up to 4 topics with the most entries, plus "Mix of
-everything"). Then ask quick-check questions about entries from that topic,
-one at a time, as described under "Quick checks" in behavior.md.
+everything"). Then ask quiz questions about entries from that topic, one at a
+time: each a button question with 3 answers, exactly one correct (see "Answer
+order" in behavior.md). After each answer, say whether it's right and explain
+in one or two sentences.
+
+## 3. How build mode works – then ask
+
+Before the first task, explain in a few lines how build mode works. Keep it
+very short: a one-line intro and the four steps, no extra explanations. Use
+the user's language; in English, use this text:
+
+> Here's how we work together in build mode:
+> 1. **Idea** – you describe what should happen.
+> 2. **Plan** – I explain how I'd build it; you confirm or change it.
+> 3. **Code** – I show the change and write it after your go-ahead.
+> 4. **Explain** – I briefly explain what changed and why.
+>
+> Design decisions stay yours. Say "pause build" anytime to switch it off.
+>
+> **What should we build together?**
+
+Adapt step 3 to the Checkpoints setting only if it differs noticeably (e.g.
+"light": "I write the change and show you what I did; for bigger changes I ask
+first"). End with exactly the question "What should we build together?"
+(translated if the user writes another language) as a plain chat message – an
+open question, no buttons – and wait for the answer.
+

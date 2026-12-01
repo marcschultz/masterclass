@@ -1,6 +1,6 @@
 # masterclass
 
-**Version 2.0.9** · p5.js learning plugin for Claude Code, Codex and VS Code Copilot Chat
+**Version 2.0.10** · p5.js learning plugin for Claude Code, Codex and VS Code Copilot Chat
 
 Masterclass helps you learn p5.js while the AI builds your sketches with you.
 Instead of writing code right away, it asks for your design decisions, plans the
@@ -94,7 +94,7 @@ p5.js from another project or add it yourself.
 | Say | What happens |
 |---|---|
 | "just implement this one" | Skips the checkpoints for this one step. |
-| "no quizzes" | No more quick quiz questions this session. |
+| "no quizzes" | No more quiz questions this session. |
 | "pause build" | Build mode off until you start build again. |
 | "always ask" / "fill small details" / "use placeholders" | Changes the Design Decisions setting. |
 | "design check" | The AI looks for design decisions it made for you, takes them back and asks you instead. |
@@ -133,7 +133,10 @@ on purpose, so you do the thinking. You can always type your own answer.
 You know JavaScript basics up to OOP, so everything may be used. Your level only
 changes how much is explained and how densely code is commented. New project
 sections and files are introduced step by step, when first needed. After important
-new concepts, you may get one quick quiz question.
+After each implementation, the AI says what it added to your notes and checks
+whether the new concept is clear: beginners get a quiz question (you can skip
+it), intermediate users can ask for one, and you can always ask for a different
+explanation.
 
 ### p5.js first
 

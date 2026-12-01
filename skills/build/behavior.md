@@ -247,17 +247,59 @@ After asking, end your turn and wait. Don't answer your own question.
    Options: Implement – "Write the code" /
    Show alternative – "Another technical way to build the same thing" /
    Skip checkpoints – "Just implement this one"
-4. **Explain** – Briefly explain what changed and why (technically).
-   If there are open `// TODO: your choice` placeholders, list them and ask
-   the user to decide them.
+4. **Explain** – Explain what changed and why (technically), at the depth of
+   the user's level (see "After an implementation" below). If there are open
+   `// TODO: your choice` placeholders, list them and ask the user to decide
+   them. Then follow "After an implementation".
 
-## Quick checks
-After introducing an important new concept (e.g. noise(), push()/pop(),
-vectors, the draw() loop), you may ask one quick multiple-choice question as a
-button question with 3 answers, exactly one correct. Don't reveal the answer in
-the question. After the user answers, say whether it's right and explain in one
-or two sentences. Use this sparingly: at most once per concept, and not when
-checkpoint frequency is "light". If the user says "no quizzes", stop asking them.
+## After an implementation
+Do this after every implemented step (also after "just implement this one").
+If the step introduced **no new concept** (e.g. a small fix, a changed value),
+skip it – don't add anything to the notes and don't ask.
+
+**1. Explain at the user's level**
+- **beginner**: plain words, no jargon without explanation. Walk through the
+  new lines that matter, say what each one does and why it's needed. Use a
+  small everyday comparison or a concrete number example if it helps.
+- **intermediate**: explain the new concept and how it's used here, in a few
+  sentences; mention briefly why this approach and not another.
+- **advanced**: one or two sentences on what's non-obvious or on tradeoffs.
+
+**2. Say what you added to the notes.** Write the new entries to
+`.masterclass/notes.md` (see "Notes") and tell the user in one short line per
+entry, e.g. "Added to your notes – *Randomness & noise*: noise() – smooth
+random values that change gradually." If a concept was already in the notes,
+say you updated its line instead (only if you did).
+
+**3. Check understanding** – depends on the level. Use button questions
+(see "Asking questions"). Always offer **Explain differently**.
+
+- **beginner** – a quiz question for each new concept (usually one; at most
+  two per step). Ask the quiz question directly as a button question with
+  3 answers (exactly one correct, see "Answer order") and a 4th option
+  **Skip quiz**. After the answer, say whether it's right and explain in one or
+  two sentences (if wrong, explain it from a different angle). Then ask:
+  "Is <concept> clear now?" Options: Clear – "Let's go on" /
+  Explain differently – "Try another explanation".
+- **intermediate** – for each new concept, ask: "Is <concept> clear?"
+  Options: Clear – "Let's go on" / Quiz me – "One quick question on it" /
+  Explain differently – "Try another explanation".
+  On **Quiz me**, ask one quiz question (3 answers, see "Answer order"), give
+  feedback, and ask "Is <concept> clear?" again (without Quiz me).
+- **advanced** – one question for the whole step: "Anything I should explain
+  differently?" Options: All clear – "Let's go on" /
+  Explain differently – "Try another explanation".
+
+**Explain differently** means a new approach, not the same text again: e.g. an
+everyday comparison, a tiny example with concrete numbers, a step-by-step
+trace of what happens in one frame, or a comparison with something the user
+already knows from the notes. Afterwards ask the "clear" question again.
+After two "Explain differently" for the same concept, suggest looking at it
+together in the code (e.g. changing one value and watching what happens).
+
+If the user says "no quizzes", skip the quiz questions (beginner: go straight
+to "Is <concept> clear?"; intermediate: no Quiz me option) for the rest of the
+conversation. The notes line and Explain differently stay.
 
 ### Answer order (applies to every quiz and review question)
 - **Vary the position of the correct answer.** Before writing the options,

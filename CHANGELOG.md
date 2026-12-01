@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.10
+
+- Build mode: after the first setup (and when choosing "Something new"), a very short explanation of the four steps (Idea, Plan, Code, Explain), ending with the question "What should we build together?".
+- Build mode, after an implementation: the explanation matches the experience level, the AI says what it added to the notes, and checks understanding – beginners get a quiz question per new concept (with "Skip quiz"), intermediate users are asked whether each concept is clear (with an optional quiz question), advanced users get one short check. "Explain differently" is always offered. Replaces the old optional quick checks.
+
 ## 2.0.9
 
 - Challenge mode: after a solved challenge with missing comments or formatting issues, "What next?" offers **Tidy up** – the AI adds the comments and fixes the formatting in the user's files, without changing what the code does, and lists what it changed.

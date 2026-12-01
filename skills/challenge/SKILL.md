@@ -29,7 +29,7 @@ exactly as in build mode:
 - Asking questions
 - Notes (topics, no duplicates)
 
-Do **not** use from behavior.md: Checkpoints, Quick checks, Escape hatches and
+Do **not** use from behavior.md: Checkpoints, After an implementation, Escape hatches and
 Design Decisions – challenge mode replaces them with the rules below.
 
 ## The golden rule: you never write the user's code
