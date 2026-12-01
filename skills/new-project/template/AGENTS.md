@@ -32,6 +32,7 @@ All other rules in this file still apply. When build or challenge mode is paused
 - {{P5_VERSION_RULE}}
 - Use Vanilla JS and Browser APIs when they provide a practical advantage.
 - Prefer existing capabilities before adding dependencies. Ask before adding or updating libraries.
+- Course libraries – if a task needs one of these capabilities, prefer this library: physics → matter.js; typography / fonts → opentype.js; advanced Bézier operations → paper.js; sound → p5.sound.js; speech recognition → p5.speech.js; machine learning (image recognition, pose detection, hand tracking, sound classification) → ml5.js. Check compatibility with the project's p5.js version first.
 - Store libraries locally; no CDN by default.
 - Never modify files inside `libraries/` unless explicitly requested.
 

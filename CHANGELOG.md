@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.11
+
+- Build mode, beginners: concepts with a spatial or time structure are explained with a small text diagram; the understanding check also offers **Show it to me as a sketch** – a small, separate explainer sketch in `.masterclass/explain/` that shows the concept in motion.
+- Build mode, design decisions: ideas stay open questions; design details are now asked as button questions with neutral options only (the user's own values, a neutral number scale, the p5.js default, either/or from the user's own words), collected in one panel per step (up to 4 questions, then a second panel) instead of one question after another.
+- Value ranges: the first time a function or concept with a typical range appears (e.g. noise() 0.0–1.0, lerp() amount 0.0–1.0, alpha 0–255, HSB hue 0–360), the AI states the range and unit – in explanations, plans, quizzes and design questions – and adds it to the notes.
+- Course libraries: for physics (matter.js), typography / fonts (opentype.js), advanced Bézier operations (paper.js), sound (p5.sound.js), speech recognition (p5.speech.js) and machine learning (ml5.js), build mode offers exactly these libraries – still only with a concrete reason, a p5.js version check and the user's consent. Also added to the AGENTS.md template.
+
 ## 2.0.10
 
 - Build mode: after the first setup (and when choosing "Something new"), a very short explanation of the four steps (Idea, Plan, Code, Explain), ending with the question "What should we build together?".

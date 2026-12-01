@@ -1,6 +1,6 @@
 # masterclass
 
-**Version 2.0.10** · p5.js learning plugin for Claude Code, Codex and VS Code Copilot Chat
+**Version 2.0.11** · p5.js learning plugin for Claude Code, Codex and VS Code Copilot Chat
 
 Masterclass helps you learn p5.js while the AI builds your sketches with you.
 Instead of writing code right away, it asks for your design decisions, plans the
@@ -125,8 +125,13 @@ How it handles values you haven't decided yet is the **Design Decisions** profil
 4. **Explain** – a short explanation of what changed and why.
 
 Choices use clickable buttons where your tool supports them (otherwise numbered
-options). Design questions and "how would you approach this?" stay open questions
-on purpose, so you do the thinking. You can always type your own answer.
+options). Ideas and "how would you approach this?" stay open questions on purpose,
+so you do the thinking. Design details (sizes, counts, colors, speed …) are asked
+together in one button panel with neutral options only – your own values, a
+neutral scale with numbers, or the p5.js default; never style suggestions.
+When a function or value with a typical range comes up for the first time
+(e.g. noise() 0.0–1.0, transparency 0–255), the AI tells you the range.
+You can always type your own answer.
 
 ### Your level
 
@@ -136,7 +141,9 @@ sections and files are introduced step by step, when first needed. After importa
 After each implementation, the AI says what it added to your notes and checks
 whether the new concept is clear: beginners get a quiz question (you can skip
 it), intermediate users can ask for one, and you can always ask for a different
-explanation.
+explanation. Beginners also get small text diagrams for spatial or time-based
+concepts, and can ask to see a concept as a small explainer sketch (saved in
+`.masterclass/explain/`, separate from your project).
 
 ### p5.js first
 
@@ -148,7 +155,11 @@ explanation.
   canvas or the canvas makes room for it, is your decision.
 - **Browser APIs** only when p5.js has no equivalent – with an explanation.
 - **Libraries** already in your project may be used. A new one is only offered with
-  an explicit technical reason, and only added after you agree.
+  an explicit technical reason, and only added after you agree. For these needs,
+  the course libraries are offered: physics – matter.js, typography / fonts –
+  opentype.js, advanced Bézier operations – paper.js, sound – p5.sound.js,
+  speech recognition – p5.speech.js, machine learning (image recognition, pose
+  detection, hand tracking, sound analysis) – ml5.js.
 - The plugin detects whether your project uses p5.js 1.x or 2.x (also from a local
   `libraries/p5.js`) and only writes code for that version.
 

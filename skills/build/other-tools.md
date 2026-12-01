@@ -22,6 +22,18 @@ learning behavior; follow SKILL.md and behavior.md as written.
 - Button questions: if a native tool for asking the user questions with options
   is available, use it with the same options. Otherwise use the text fallback below.
 
+## Design detail panels (several questions at once)
+If your question tool can ask several questions in one call, use it for
+design detail panels (same grouping as in behavior.md: up to 4 per panel).
+If it can only ask one question per call, ask them one after another without
+text in between. Without a question tool, use one text message with all
+questions numbered, each with its options as letters:
+
+    1. Size of the circles?  a) Small – 5 % of the canvas  b) Medium – 15 %  c) Large – 30 %
+    2. How many?  a) 10  b) 50  c) 200
+
+Tell the user they can answer like "1b, 2c" or in their own words.
+
 ## Text fallback for button questions
 Ask the question once, at the end of your reply, with numbered options:
 
