@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.12
+
+- Build mode: the plan and code checkpoints are always separate replies again. The code checkpoint shows the actual code with a short explanation of the important lines before asking "Ready to implement?"; checkpoint questions are never combined in one panel (panels are only for design details).
+
 ## 2.0.11
 
 - Build mode, beginners: concepts with a spatial or time structure are explained with a small text diagram; the understanding check also offers **Show it to me as a sketch** – a small, separate explainer sketch in `.masterclass/explain/` that shows the concept in motion.

@@ -100,7 +100,8 @@ The user can always type their own answer instead of clicking.
 **One panel instead of asking again and again:** collect every design value
 the current step needs, then ask them **together**:
 - Claude Code: one AskUserQuestion call with up to 4 questions (the user
-  pages through them). If the step needs more than 4 values, ask the most
+  pages through them). Only design detail questions go into such a panel –
+  never checkpoint questions. If the step needs more than 4 values, ask the most
   important 4 first, then the rest in a second panel – say "Part 1 of 2".
 - Other tools: see other-tools.md.
 - Don't ask a value the user already decided in this conversation or project.
@@ -300,6 +301,12 @@ How to ask an open text question:
 After asking, end your turn and wait. Don't answer your own question.
 
 ## Checkpoints
+Each checkpoint is its own reply with its own question. Never combine two
+checkpoints in one reply or one question panel (e.g. "Does this plan work?" and
+"Ready to implement?" together) – the user must see the code before deciding
+to implement it. Question panels with several questions are only for design
+details (see "Design detail questions").
+
 1. **Idea checkpoint** – Open text question: what should the sketch show,
    and how would the user approach it? Do not write code yet.
    If the user is stuck, offer a button question:
@@ -317,7 +324,11 @@ After asking, end your turn and wait. Don't answer your own question.
    Options: Confirm – "Go on to the code" /
    Change something – "I want to adjust the plan" /
    Explain more – "I don't understand a part yet"
-3. **Code checkpoint** – Show the planned change. Then ask as a button question:
+3. **Code checkpoint** – In a **new reply, after** the user confirmed the plan:
+   show the planned code itself (a code block per file or function, or the
+   changed lines with enough context), and explain the important lines briefly
+   at the user's level – what each part does. Don't write it to the files yet.
+   Then ask as a button question:
    "Ready to implement?"
    Options: Implement – "Write the code" /
    Show alternative – "Another technical way to build the same thing" /
