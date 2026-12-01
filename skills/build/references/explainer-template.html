@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Explainer: noise()</title>
+  <style>
+    body { margin: 24px; font-family: sans-serif; color: #222; background: #fff; }
+    h1 { font-size: 18px; margin: 0 0 12px; }
+    #code { width: fit-content; max-width: 100%; box-sizing: border-box; margin-top: 16px; padding: 12px; background: #f2f2f2; font: 13px/1.5 monospace; white-space: pre; overflow-x: auto; }
+  </style>
+  <!-- The project's own p5.js, relative to .masterclass/explain/ -->
+  <script src="../../libraries/p5.js"></script>
+</head>
+<body>
+  <h1>noise() vs. random()</h1>
+  <main id="sketch"></main>
+  <!-- The relevant p5 code is shown here, read from the function below -->
+  <pre id="code"></pre>
+
+  <script>
+    // ---------------------------------------------
+    // SETUP
+    // ---------------------------------------------
+
+    function setup() {
+      let canvas = createCanvas(600, 300);
+      canvas.parent("sketch");
+
+      // Show the concept function's source code underneath the canvas
+      select("#code").elt.textContent = sourceOf(showConcept);
+    }
+
+    // ---------------------------------------------
+    // DRAW
+    // ---------------------------------------------
+
+    function draw() {
+      background(240);
+      showConcept();
+    }
+
+    // ---------------------------------------------
+    // HELPER
+    // ---------------------------------------------
+
+    // Returns a function's source code without the extra indentation
+    // it has inside this HTML file
+    function sourceOf(fn) {
+      let lines = fn.toString().split("\n");
+      let indent = Infinity;
+      for (let line of lines.slice(1)) {
+        if (line.trim() !== "") {
+          indent = min(indent, line.length - line.trimStart().length);
+        }
+      }
+      let result = [lines[0]];
+      for (let line of lines.slice(1)) {
+        result.push(line.slice(indent));
+      }
+      return result.join("\n");
+    }
+
+    // ---------------------------------------------
+    // CONCEPT – this is the code shown under the canvas
+    // ---------------------------------------------
+
+    function showConcept() {
+      // Step size: how far we move through the noise per point (mouse x)
+      let step = map(mouseX, 0, width, 0.001, 0.1, true);
+
+      noFill();
+      stroke(0);
+
+      // Top: random() – every value is independent
+      beginShape();
+      for (let x = 0; x < width; x += 5) {
+        vertex(x, 30 + random(0, 1) * 100);
+      }
+      endShape();
+
+      // Bottom: noise() – neighbouring values are similar (0.0 to 1.0)
+      beginShape();
+      for (let x = 0; x < width; x += 5) {
+        vertex(x, 170 + noise(x * step) * 100);
+      }
+      endShape();
+
+      noStroke();
+      fill(0);
+      text("random(0, 1)", 10, 20);
+      text("noise(x * " + nf(step, 1, 3) + ")", 10, 160);
+    }
+  </script>
+</body>
+</html>

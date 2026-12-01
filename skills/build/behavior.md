@@ -400,10 +400,18 @@ a sketch"): a small, separate p5.js sketch that shows the one concept in motion
 or interactively, e.g. random() and noise() side by side, a grid that moves
 with translate(), a slider for the value that changes.
 - Write a single file `.masterclass/explain/<concept>.html` (e.g.
-  `noise.html`): HTML with `<meta charset="utf-8">`, the project's own p5.js
-  file (the one index.html loads), by relative path from `.masterclass/explain/`
-  (e.g. `../../libraries/p5.js`), and the sketch in a
-  `<script>` tag. Never touch the user's project files.
+  `noise.html`), based on
+  [references/explainer-template.html](references/explainer-template.html):
+  `<meta charset="utf-8">`, the project's own p5.js file (the one index.html
+  loads), by relative path from `.masterclass/explain/` (e.g.
+  `../../libraries/p5.js`), and the sketch in a `<script>` tag. Never touch the
+  user's project files.
+- **Always show the relevant p5.js code underneath the canvas.** Put the code
+  that demonstrates the concept in one function (e.g. `showConcept()`), call it
+  from draw(), and display its source in the `<pre id="code">` block below the
+  canvas with the template's `sourceOf()` helper – so the code on the page is
+  always exactly the code that runs. Setup, helpers and the page layout are
+  not shown.
 - One concept only, about 30–60 lines, beginner comments in the course style.
   Interaction with the mouse or a createSlider(); show the current values with
   text() so the user sees the connection.

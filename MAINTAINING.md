@@ -19,6 +19,7 @@ masterclass/
 - Build mode behavior (shared by challenge mode): `skills/build/behavior.md`
 - Course code style: `skills/build/references/course-style.md`
 - p5.js version notes: `skills/build/references/p5-v1.md`, `p5-v2.md`, `migration.md`
+- Explainer sketch template (beginners): `skills/build/references/explainer-template.html`
 - New-project template incl. AGENTS.md: `skills/new-project/template/`
 
 ## Testing changes before publishing

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.13
+
+- Explainer sketches: the relevant p5.js code is always shown underneath the canvas, read from the running function itself (new template `skills/build/references/explainer-template.html`).
+
 ## 2.0.12
 
 - Build mode: the plan and code checkpoints are always separate replies again. The code checkpoint shows the actual code with a short explanation of the important lines before asking "Ready to implement?"; checkpoint questions are never combined in one panel (panels are only for design details).
