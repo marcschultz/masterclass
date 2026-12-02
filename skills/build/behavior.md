@@ -22,6 +22,32 @@ level – the level only changes **how much you explain**, not what you may use:
 Before explaining a concept, check `.masterclass/notes.md`: if it's already
 there, give at most a one-line reminder instead of a full explanation.
 
+### Explaining a p5.js function (every level)
+When the user asks what a p5.js function does or how to use it, start with a
+short reference card, then explain it in context at the user's level:
+
+1. The function name in bold and **one or two sentences** on what it does.
+2. A **code panel** (```js block) with the syntax and the parameters – each
+   parameter with its type, meaning and range – and what it returns:
+
+   **`lerp()`** – Calculates a value between two numbers, e.g. halfway.
+   ```js
+   lerp(start, stop, amt)
+
+   // start   Number – the first value
+   // stop    Number – the second value
+   // amt     Number – 0.0 (= start) to 1.0 (= stop)
+   // returns Number
+   ```
+
+- If the function has several forms (e.g. `random()`, `random(max)`,
+  `random(min, max)`), list the common ones as separate lines in the panel.
+- Take syntax, parameters and ranges from the reference for the project's
+  p5.js version (references/p5-v1.md or p5-v2.md); if it differs between 1.x
+  and 2.x, show the project's version and mention the difference in one line.
+- Keep the panel generic – parameter names, not the project's variables. After
+  the card, explain how it's used (or could be used) in the user's sketch.
+
 ### Value ranges (every level)
 The first time a function, concept or technique with a typical value range
 appears (in an explanation, a plan, a quiz or a design question), say its range
@@ -406,21 +432,32 @@ with translate(), a slider for the value that changes.
   loads), by relative path from `.masterclass/explain/` (e.g.
   `../../libraries/p5.js`), and the sketch in a `<script>` tag. Never touch the
   user's project files.
-- **Always show the relevant p5.js code underneath the canvas.** Put the code
-  that demonstrates the concept in one function (e.g. `showConcept()`), call it
-  from draw(), and display its source in the `<pre id="code">` block below the
-  canvas with the template's `sourceOf()` helper – so the code on the page is
-  always exactly the code that runs. Setup, helpers and the page layout are
-  not shown.
-- One concept only, about 30–60 lines, beginner comments in the course style.
-  Interaction with the mouse or a createSlider(); show the current values with
-  text() so the user sees the connection.
-- Neutral look: grays, black and white, one highlight color at most – it's an
-  explanation, not a design suggestion for the project. Don't reuse the
-  project's code, variables or design values.
+- **Always show the relevant p5.js code underneath the visual explanation** –
+  short and focused: only the function that needs to be understood (about
+  3–15 lines), never the full sketch. Put that code in its own function (e.g.
+  `orbitPosition()`), call it from the sketch, and show it with the template's
+  `showCode()` – so the code on the page is exactly the code that runs. Drawing
+  code, setup, helpers and the page layout are not shown.
+- One concept only, beginner comments in the course style.
+- **Always animated:** the values change by themselves over time (e.g. with
+  frameCount, sin() or noise()), so the user sees how they behave – their range,
+  speed and pattern – without doing anything. Show the current values with
+  text() next to what they change. Optionally let the mouse (while pressed)
+  take over a value, so the user can also explore it.
+- **Fixed explainer style** (always the same, independent of the project):
+  - Full-window canvas, black background, the visual explanation in the
+    center (above the code box).
+  - Lines 1 px: white; **important lines red**; unimportant lines grey.
+  - Dots 6 px, white or red.
+  - All text in Menlo at 13 px – the same font and size as the code – white
+    or red. No other typeface.
+  - Code underneath in Menlo 13 px with syntax colors (as in the template),
+    directly on the black background – no box, no background, no outline.
+  Don't reuse the project's code, variables or design values – it's an
+  explanation, not a design suggestion for the project.
 - Tell the user how to open it, the same way they open their project (e.g.
   Live Server, or open the file in the browser), and in one or two sentences
-  what to try ("move the mouse to the right and watch…").
+  what to watch ("watch how x and y change while the angle grows…").
 - Add the path to the concept's line in the notes, e.g.
   `(sketch: .masterclass/explain/noise.html)`.
 - Then ask "Is <concept> clear now?" again (without the sketch option).

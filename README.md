@@ -1,6 +1,6 @@
 # masterclass
 
-**Version 2.0.13** · p5.js learning plugin for Claude Code, Codex and VS Code Copilot Chat
+**Version 2.0.14** · p5.js learning plugin for Claude Code, Codex and VS Code Copilot Chat
 
 Masterclass helps you learn p5.js while the AI builds your sketches with you.
 Instead of writing code right away, it asks for your design decisions, plans the
@@ -129,6 +129,8 @@ options). Ideas and "how would you approach this?" stay open questions on purpos
 so you do the thinking. Design details (sizes, counts, colors, speed …) are asked
 together in one button panel with neutral options only – your own values, a
 neutral scale with numbers, or the p5.js default; never style suggestions.
+If you ask what a p5.js function does, you first get a short description and a
+code panel with its syntax and parameters, then the explanation for your sketch.
 When a function or value with a typical range comes up for the first time
 (e.g. noise() 0.0–1.0, transparency 0–255), the AI tells you the range.
 You can always type your own answer.

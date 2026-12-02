@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.14
+
+- Explainer sketches: fixed style – full-window black canvas, visual explanation in the center, 1 px white lines (important red, unimportant grey), 6 px dots, all text in Menlo 13 px (same as the code) in white or red. The code underneath shows only the one function to understand, in Menlo with syntax colors, directly on the black background. Explainer sketches are always animated, so the user sees how the values behave; holding the mouse can take over a value. Template rewritten (angle and radius example).
+- Explaining a p5.js function (build and challenge mode): a short description plus a code panel with the syntax, parameters (type, meaning, range) and return value, for the project's p5.js version – then the explanation in context.
+
 ## 2.0.13
 
 - Explainer sketches: the relevant p5.js code is always shown underneath the canvas, read from the running function itself (new template `skills/build/references/explainer-template.html`).

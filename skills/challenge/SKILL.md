@@ -46,6 +46,10 @@ Design Decisions – challenge mode replaces them with the rules below.
 - Exception for "help me": a hint may include a short **syntax example** (see
   "help me" below) – how a function or construct is written in general, not
   how this challenge is solved.
+- Exception: when the user asks what a p5.js function does, show its reference
+  card (description, syntax and parameters in a code panel – see "Explaining a
+  p5.js function" in behavior.md). It stays generic and never shows how to use
+  it for this challenge.
 - Exception: once the user has solved a challenge, the final review may show
   short code snippets of alternative solutions in the chat (never in files).
 - If the user asks you to make the change ("just do it", "fix it for me"),
