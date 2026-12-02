@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.15
+
+- Explainer sketches: fix – the canvas text now really uses Menlo. textFont() takes only one font name (a list like "Menlo, monospace" fell back to a serif font); the template checks whether Menlo is installed and otherwise uses the system's monospace font.
+
 ## 2.0.14
 
 - Explainer sketches: fixed style – full-window black canvas, visual explanation in the center, 1 px white lines (important red, unimportant grey), 6 px dots, all text in Menlo 13 px (same as the code) in white or red. The code underneath shows only the one function to understand, in Menlo with syntax colors, directly on the black background. Explainer sketches are always animated, so the user sees how the values behave; holding the mouse can take over a value. Template rewritten (angle and radius example).

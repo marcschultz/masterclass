@@ -63,7 +63,8 @@
 
     function setup() {
       createCanvas(windowWidth, windowHeight);
-      textFont("Menlo, Consolas, monospace");
+      // textFont() takes one font name only – no lists like "Menlo, monospace"
+      textFont(isFontAvailable("Menlo") ? "Menlo" : "monospace");
       textSize(TEXT_SIZE);
 
       // Show only the function that needs to be understood
@@ -152,6 +153,23 @@
     // ---------------------------------------------
     // HELPERS – code display (not part of the explanation)
     // ---------------------------------------------
+
+    // Checks if a font is installed: text in that font has a different
+    // width than in the browser's fallback fonts
+    function isFontAvailable(name) {
+      let ctx = drawingContext;
+      let previousFont = ctx.font;
+      let sample = "mmmmmmmmmmlli";
+      let found = false;
+      for (let fallback of ["serif", "sans-serif"]) {
+        ctx.font = "40px " + fallback;
+        let fallbackWidth = ctx.measureText(sample).width;
+        ctx.font = '40px "' + name + '", ' + fallback;
+        if (ctx.measureText(sample).width !== fallbackWidth) found = true;
+      }
+      ctx.font = previousFont;
+      return found;
+    }
 
     // Shows a function's source code with syntax colors in #code
     function showCode(fn) {

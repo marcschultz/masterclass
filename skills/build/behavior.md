@@ -450,7 +450,10 @@ with translate(), a slider for the value that changes.
   - Lines 1 px: white; **important lines red**; unimportant lines grey.
   - Dots 6 px, white or red.
   - All text in Menlo at 13 px – the same font and size as the code – white
-    or red. No other typeface.
+    or red. No other typeface. Set it exactly as in the template:
+    `textFont(isFontAvailable("Menlo") ? "Menlo" : "monospace")` – textFont()
+    takes one font name only; a list like "Menlo, monospace" falls back to a
+    serif font.
   - Code underneath in Menlo 13 px with syntax colors (as in the template),
     directly on the black background – no box, no background, no outline.
   Don't reuse the project's code, variables or design values – it's an
