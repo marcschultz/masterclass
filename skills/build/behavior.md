@@ -449,12 +449,13 @@ with translate(), a slider for the value that changes.
     center (above the code box).
   - Lines 1 px: white; **important lines red**; unimportant lines grey.
   - Dots 6 px, white or red.
-  - All text in Menlo at 13 px – the same font and size as the code – white
-    or red. No other typeface. Set it exactly as in the template:
-    `textFont(isFontAvailable("Menlo") ? "Menlo" : "monospace")` – textFont()
-    takes one font name only; a list like "Menlo, monospace" falls back to a
-    serif font.
-  - Code underneath in Menlo 13 px with syntax colors (as in the template),
+  - All text in Menlo at 16 px – the same font and size as the code – white
+    or red. No other typeface, no other sizes. Draw **every** text with the
+    template's `label(str, x, y, color)` – never with text() or textFont():
+    label() sets the font directly on the canvas, so it looks the same in
+    every browser (text() with textFont() fell back to Times in Safari).
+    Copy the HELPERS section of the template unchanged.
+  - Code underneath in Menlo 16 px with syntax colors (as in the template),
     directly on the black background – no box, no background, no outline.
   Don't reuse the project's code, variables or design values – it's an
   explanation, not a design suggestion for the project.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.16
+
+- Explainer sketches: all text (canvas and code) in Menlo 16 px. Canvas text is now drawn with the template's label() helper, which sets the font directly on the canvas – text() with textFont() still fell back to Times in Safari. text() and textFont() are no longer used in explainers.
+
 ## 2.0.15
 
 - Explainer sketches: fix – the canvas text now really uses Menlo. textFont() takes only one font name (a list like "Menlo, monospace" fell back to a serif font); the template checks whether Menlo is installed and otherwise uses the system's monospace font.
